@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POLITILIFE — A Political Life Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ===== Start / Character Creation ===== -->
+    <section id="screen-start" class="screen active">
+      <div class="brand">
+        <h1>POLITI<span>LIFE</span></h1>
+        <p class="tagline">Are you born to rule? Live a life. Win the room. Take the country.</p>
+      </div>
+
+      <div class="card">
+        <h2>New Life</h2>
+        <label class="field">
+          <span>Your name</span>
+          <input id="input-name" type="text" placeholder="e.g. Alex Mercer" maxlength="28" />
+        </label>
+
+        <label class="field">
+          <span>Country</span>
+          <select id="input-country"></select>
+        </label>
+
+        <div class="field">
+          <span>Background (rolled at birth)</span>
+          <div id="origin-roll" class="origin-roll">
+            <div class="origin-line"><b id="roll-origin">—</b></div>
+            <div class="stat-pills" id="roll-pills"></div>
+          </div>
+          <button id="btn-reroll" class="btn btn-ghost">🎲 Reroll background</button>
+        </div>
+
+        <button id="btn-begin" class="btn btn-primary btn-block">Begin Life</button>
+      </div>
+
+      <p class="footnote">A BitLife-style game, but every choice is a power move.</p>
+    </section>
+
+    <!-- ===== Main Game ===== -->
+    <section id="screen-game" class="screen">
+      <header class="topbar">
+        <div class="who">
+          <div class="avatar" id="g-avatar">🙂</div>
+          <div>
+            <div class="who-name" id="g-name">—</div>
+            <div class="who-sub"><span id="g-title">Citizen</span> · <span id="g-country">—</span> · Age <span id="g-age">0</span></div>
+          </div>
+        </div>
+        <button id="btn-restart" class="btn btn-ghost btn-sm" title="Start a new life">↺ New Life</button>
+      </header>
+
+      <div class="stats" id="g-stats"><!-- stat bars injected --></div>
+
+      <div class="resources" id="g-resources"><!-- money/influence/approval injected --></div>
+
+      <main class="game-body">
+        <div id="g-log" class="log" aria-live="polite"></div>
+
+        <!-- Event overlay -->
+        <div id="g-event" class="event hidden">
+          <div class="event-card">
+            <div class="event-emoji" id="event-emoji">📰</div>
+            <h3 id="event-title">Event</h3>
+            <p id="event-text">…</p>
+            <div id="event-choices" class="event-choices"></div>
+          </div>
+        </div>
+      </main>
+
+      <nav class="actionbar">
+        <button class="btn btn-primary btn-age" id="btn-age">＋ Age Up</button>
+        <div class="action-grid">
+          <button class="btn btn-action" data-action="campaign">🗳️ Run for Office</button>
+          <button class="btn btn-action" data-action="fundraise">💰 Fundraise</button>
+          <button class="btn btn-action" data-action="speech">🎤 Give Speech</button>
+          <button class="btn btn-action" data-action="legislate">📜 Push Policy</button>
+          <button class="btn btn-action" data-action="network">🤝 Network</button>
+          <button class="btn btn-action" data-action="life">❤️ Personal</button>
+        </div>
+      </nav>
+    </section>
+
+    <!-- ===== Game Over ===== -->
+    <section id="screen-over" class="screen">
+      <div class="card card-over">
+        <div class="over-emoji" id="over-emoji">⚰️</div>
+        <h2 id="over-title">Life Over</h2>
+        <p id="over-text">…</p>
+        <div class="legacy" id="over-legacy"></div>
+        <button id="btn-again" class="btn btn-primary btn-block">Live Another Life</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
